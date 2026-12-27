@@ -88,3 +88,7 @@ A: 插件自动检测掉线并通知（可配置自动重登），也可在面�
 ## 致谢
 
 架构参考 astrbot_plugin_douyin，功能参考 astrbot_plugin_xhs_browser。
+
+## 许可证
+
+本项目采用 GNU Affero General Public License v3.0（AGPL-3.0），见 [LICENSE](LICENSE)。
