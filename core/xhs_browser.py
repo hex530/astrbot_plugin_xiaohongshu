@@ -17,15 +17,10 @@ import logging
 import os
 import tempfile
 from pathlib import Path
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
-from playwright.async_api import (
-    Browser,
-    BrowserContext,
-    Page,
-    Playwright,
-    async_playwright,
-)
+if TYPE_CHECKING:
+    from playwright.async_api import Browser, BrowserContext, Page, Playwright
 
 logger = logging.getLogger("xhs.browser")
 
@@ -127,6 +122,8 @@ class BrowserManager:
     async def start(self) -> None:
         """启动浏览器并创建 Context，若有登录态则恢复。"""
         self._data_dir.mkdir(parents=True, exist_ok=True)
+        from playwright.async_api import async_playwright
+
         self._playwright = await async_playwright().start()
 
         args = list(LAUNCH_ARGS)

@@ -1,12 +1,13 @@
 name: astrbot_plugin_xiaohongshu
 display_name: 小红书 Bot
 author: 黯渊
-desc: 小红书搜索/笔记/评论/点赞/收藏/关注/浏览养号 + WUI 内嵌远程浏览器（真浏览器实时画面，点击拖动过验证，自动抓 Cookie，扫码登录/Cookie 双通道）+ Cookie 自动续期/掉线通知 + 浏览器依赖自动安装
-version: 0.1.0
+desc: 小红书搜索/笔记/评论/点赞/收藏/关注/浏览养号 + WUI 内嵌远程浏览器（真浏览器实时画面，点击拖动过验证，自动抓 Cookie，扫码登录/Cookie 双通道）+ Cookie 自动续期/掉线通知 + 启动自动安装浏览器依赖
+version: 0.1.1
 repo: ""
 help: |
   基于 Playwright 无头浏览器的小红书插件，扫码登录一次后登录态持久化。
   支持搜索笔记、查看笔记详情、抓取评论、点赞/收藏/评论/关注、浏览推荐流养号。
+  首次启动如果缺 Playwright 或 Chromium，会在后台自动安装。
 
   指令：
   - /小红书登录   生成扫码登录二维码（发到当前聊天）

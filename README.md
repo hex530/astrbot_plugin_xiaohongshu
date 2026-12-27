@@ -10,19 +10,21 @@
 - WUI 内嵌远程浏览器：真浏览器实时画面，点击拖动过验证
 - 扫码登录 / Cookie 注入双通道，无需手动填 Cookie
 - Cookie 自动抓取、自动续期、掉线通知、可配置自动重登
-- 浏览器依赖自动检测，面板一键自动安装
+- 启动时自动检测浏览器依赖，缺什么就自动装 Playwright / Chromium；面板也能手动安装
 
 ## 环境要求
 
 - Python 3.10+
 - AstrBot v3.4.20+（WUI 面板需 v4）
-- Playwright + Chromium（面板里可一键自动安装）
+- Playwright + Chromium（启动时自动检测并安装；面板里也能手动安装）
 
 ## 安装
 
 1. 下载本仓库 zip 包（或 Release 附件）
 2. AstrBot 管理面板 → 插件管理 → 安装插件 → 上传 zip
 3. 或解压到服务器插件目录后重启 AstrBot
+
+首次启动时如果缺 Playwright 或 Chromium，会在后台自动下载，不需要先手动点面板。
 
 ## 快速开始
 
@@ -54,7 +56,7 @@
 - 扫码登录 / Cookie 注入
 - 浏览器实时画面（可点击、拖动）
 - 登录状态、依赖状态检测
-- 一键自动安装 Playwright + Chromium
+- 一键手动安装 Playwright + Chromium（首次启动也会自动装）
 
 ## 配置项
 
@@ -78,7 +80,7 @@ Q: 面板里看不到 WUI 入口？
 A: WUI 只识别 pages/ 下的子目录结构（pages/console/index.html）。确认 AstrBot 为 v4 版本，插件为最新版。
 
 Q: 提示没有浏览器？
-A: 打开 console 面板点「自动安装依赖」，或在服务器执行 pip install playwright 和 playwright install chromium。
+A: 插件启动时会在后台自动安装；也可以打开 console 面板点「自动安装依赖」。如果自动安装失败，按日志到服务器执行 pip install -r requirements.txt 和 playwright install chromium。
 
 Q: 登录掉线了怎么办？
 A: 插件自动检测掉线并通知（可配置自动重登），也可在面板重新扫码登录。

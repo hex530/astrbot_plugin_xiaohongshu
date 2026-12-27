@@ -46,7 +46,7 @@ from .core.xhs_publish import install_publish as _install_xhs_publish
 
 P = "astrbot_plugin_xiaohongshu"
 PLATFORM = "xhs"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 WUI_CFG_KEYS = [
     "auto_start", "cookie_auto_refresh", "cookie_refresh_interval",
@@ -62,7 +62,7 @@ WUI_CFG_KEYS = [
 ]
 
 
-@register(P, "黯渊", "小红书搜索/笔记/评论/点赞/收藏/关注/浏览养号 + WUI 内嵌远程浏览器（真浏览器画面/点击拖动/文本输入/Cookie 导入）+ 扫码登录 + 浏览器依赖自动安装", VERSION)
+@register(P, "黯渊", "小红书搜索/笔记/评论/点赞/收藏/关注/浏览养号 + WUI 内嵌远程浏览器（真浏览器画面/点击拖动/文本输入/Cookie 导入）+ 扫码登录 + 启动自动安装浏览器依赖", VERSION)
 class XiaohongshuPlugin(Star):
     def __init__(self, context, config=None):
         super().__init__(context)
@@ -120,7 +120,17 @@ class XiaohongshuPlugin(Star):
 
     # ── 生命周期 ────────────────────────────────────────────────
     async def initialize(self):
-        if self._cfg_get("auto_start", True):
+        auto_start = bool(self._cfg_get("auto_start", True))
+        deps = BrowserManager.check_deps()
+        if not deps["ok"]:
+            logger.info(
+                f"[xhs] 浏览器依赖不完整，启动后台自动安装（{deps['detail']}）"
+            )
+            if not self._deps_installing:
+                asyncio.create_task(
+                    self._install_deps_task(start_browser=auto_start)
+                )
+        elif auto_start:
             try:
                 if not self._browser.is_started:
                     await self._browser.start()
@@ -627,7 +637,7 @@ class XiaohongshuPlugin(Star):
             "installing": getattr(self, "_deps_installing", False),
         })
 
-    async def _install_deps_task(self) -> None:
+    async def _install_deps_task(self, start_browser: bool = True) -> None:
         if getattr(self, "_deps_installing", False):
             return
         self._deps_installing = True
@@ -635,7 +645,7 @@ class XiaohongshuPlugin(Star):
             logger.info("[xhs] 开始自动安装浏览器依赖…")
             result = await BrowserManager.install_deps()
             logger.info(f"[xhs] 依赖安装结果: ok={result['ok']} detail={result['detail']}")
-            if result["ok"] and not self._browser.is_started:
+            if result["ok"] and start_browser and not self._browser.is_started:
                 try:
                     await self._browser.start()
                     logger.info("[xhs] 依赖安装完成，浏览器已自动启动")
